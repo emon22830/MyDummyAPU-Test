@@ -1,0 +1,88 @@
+I want to build a website called **MyDummyAPI** using the **MERN stack** (MongoDB, Express.js, React.js, Node.js).  
+
+## Goal:
+Create a free dummy REST API service (like JSONPlaceholder) that developers can use to test APIs quickly. The site should follow a **one-page UI** based on the structure below.  
+
+---
+
+## UI Layout (exactly as described, no extra features):
+1. **Navbar**
+   - Left: `MyDummyAPI` (site title)
+   - Right: `Home | Support Us`
+
+2. **Hero Section**
+   - Heading: "Your Free Dummy REST API for Testing"
+   - Subtext: "Fast, reliable and developer-friendly fake API — a modern alternative to existing free API providers"
+   - A placeholder box for “Add Poster”
+
+3. **Quick Start Example**
+   - Code snippet box showing fetch example
+   - “Run Script” button
+   - Console-style output box below
+
+4. **Resources Section**
+   - Title: "When to use resources"
+   - Text: "MyDummyAPI comes with a set of 4 common resources:"
+   - Show list:
+     - `/users` → 50 users
+     - `/posts` → 100 posts
+     - `/comments` → 200 comments
+     - `/todos` → 100 todos
+   - Note: "These resources have relations. For example: posts have many comments."
+
+5. **Routes Section**
+   - Title: "Routes"
+   - Text: "All HTTP methods are supported. You can use http or https for your request"
+   - Show examples:
+     ```
+     GET     /posts
+     GET     /posts/1
+     GET     /posts/1/comments
+     GET     /comments?postId=1
+     POST    /posts
+     PUT     /posts/1
+     PATCH   /posts/1
+     DELETE  /posts/1
+     ```
+   - Note: "See guide for usage examples"
+
+6. **Footer**
+   - Poster placeholder
+   - Text: "Copyright © 2025 DummyAPI"
+
+---
+
+## Backend (Express + MongoDB)
+- Setup a simple Express.js API with routes:
+  - `/users`
+  - `/posts`
+  - `/comments`
+  - `/todos`
+- Seed mock JSON data (users, posts, comments, todos).
+- Implement full CRUD:
+  - GET, POST, PUT, PATCH, DELETE
+- Keep responses fast and JSON-structured.
+- No authentication required (public API).
+
+---
+
+## Frontend (React)
+- Implement the **exact layout above** with clean minimal design.
+- Use a **code block component** for snippets.
+- Console box should display a sample JSON response when clicking "Run Script".
+- Mobile responsive.
+
+---
+
+## Deployment
+- Host frontend on **Vercel** or **Netlify**.
+- Host backend on **Render** or **Heroku** (free tier).
+- Connect backend API to frontend examples.
+
+---
+
+### Notes:
+- Do not add extra pages, pricing, login, or dashboard.
+- Keep it **fast, minimal, and developer-friendly**.
+- Focus on **usability + speed + clarity**.
+- Code should be clean, modular, and production-ready.
