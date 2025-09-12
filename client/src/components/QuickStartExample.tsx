@@ -61,18 +61,9 @@ export default function QuickStartExample() {
                 <Copy className="h-4 w-4" />
               </Button>
             </div>
-            <pre className="text-sm font-mono text-foreground mb-6 leading-relaxed" data-testid="code-example">
+            <pre className="text-sm font-mono text-foreground leading-relaxed" data-testid="code-example">
               <code>{exampleCode}</code>
             </pre>
-            <Button 
-              className="w-full" 
-              onClick={runScript} 
-              disabled={isLoading}
-              data-testid="button-run-script"
-            >
-              <Play className="h-4 w-4 mr-2" />
-              {isLoading ? "Running..." : "Run Script"}
-            </Button>
           </div>
           
           <div className="bg-black rounded-lg p-6">
@@ -93,6 +84,18 @@ export default function QuickStartExample() {
               )}
             </div>
           </div>
+        </div>
+        
+        <div className="flex justify-center mt-8">
+          <Button 
+            className="px-8 py-3" 
+            onClick={runScript} 
+            disabled={isLoading}
+            data-testid="button-run-script"
+          >
+            <Play className="h-4 w-4 mr-2" />
+            {isLoading ? "Running..." : "Run Script"}
+          </Button>
         </div>
       </div>
     </section>
