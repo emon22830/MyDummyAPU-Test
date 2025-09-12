@@ -57,17 +57,17 @@ export default function ResourcesSection() {
             {resources.map((resource) => {
               const IconComponent = resource.icon;
               return (
-                <Card key={resource.path} className="p-6 text-center hover-elevate" data-testid={`card-resource-${resource.path.slice(1)}`}>
-                  <div className="mb-4">
-                    <IconComponent className={`h-8 w-8 mx-auto ${resource.color}`} />
+                <Card key={resource.path} className="p-8 text-center hover-elevate" data-testid={`card-resource-${resource.path.slice(1)}`}>
+                  <div className="mb-6">
+                    <IconComponent className={`h-12 w-12 mx-auto ${resource.color}`} />
                   </div>
-                  <h4 className="font-mono text-lg font-semibold text-foreground mb-2">
+                  <h4 className="font-mono text-xl font-bold text-foreground mb-3">
                     {resource.path}
                   </h4>
-                  <p className="text-sm font-medium text-primary mb-2">
+                  <p className="text-sm font-semibold text-primary mb-3">
                     {resource.count}
                   </p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {resource.description}
                   </p>
                 </Card>

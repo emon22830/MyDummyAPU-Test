@@ -10,14 +10,14 @@ interface RouteInfo {
 }
 
 const routes: RouteInfo[] = [
-  { method: "GET", path: "/posts", description: "Fetch all posts", color: "bg-green-600" },
-  { method: "GET", path: "/posts/1", description: "Fetch specific post", color: "bg-green-600" },
-  { method: "GET", path: "/posts/1/comments", description: "Fetch post comments", color: "bg-green-600" },
-  { method: "GET", path: "/comments?postId=1", description: "Filter comments by post", color: "bg-green-600" },
-  { method: "POST", path: "/posts", description: "Create new post", color: "bg-blue-600" },
-  { method: "PUT", path: "/posts/1", description: "Update entire post", color: "bg-orange-600" },
-  { method: "PATCH", path: "/posts/1", description: "Partial post update", color: "bg-purple-600" },
-  { method: "DELETE", path: "/posts/1", description: "Delete post", color: "bg-red-600" }
+  { method: "GET", path: "/posts", description: "Fetch all posts", color: "bg-green-500" },
+  { method: "GET", path: "/posts/1", description: "Fetch specific post", color: "bg-green-500" },
+  { method: "GET", path: "/posts/1/comments", description: "Fetch post comments", color: "bg-green-500" },
+  { method: "GET", path: "/comments?postId=1", description: "Filter comments by post", color: "bg-green-500" },
+  { method: "POST", path: "/posts", description: "Create new post", color: "bg-blue-500" },
+  { method: "PUT", path: "/posts/1", description: "Update entire post", color: "bg-orange-500" },
+  { method: "PATCH", path: "/posts/1", description: "Partial post update", color: "bg-purple-500" },
+  { method: "DELETE", path: "/posts/1", description: "Delete post", color: "bg-red-500" }
 ];
 
 export default function RoutesSection() {
@@ -41,16 +41,16 @@ export default function RoutesSection() {
                 {routes.map((route, index) => (
                   <div 
                     key={index} 
-                    className="flex items-center gap-4 p-3 rounded hover-elevate" 
+                    className="flex items-center gap-4 p-4 border border-card-border rounded-lg hover-elevate" 
                     data-testid={`row-route-${route.method.toLowerCase()}-${index}`}
                   >
-                    <Badge className={`${route.color} text-white min-w-16 justify-center`}>
+                    <Badge className={`${route.color} text-white min-w-[4rem] justify-center font-medium`}>
                       {route.method}
                     </Badge>
-                    <code className="font-mono text-sm text-foreground flex-shrink-0">
+                    <code className="font-mono text-sm text-foreground flex-shrink-0 font-medium">
                       {route.path}
                     </code>
-                    <span className="text-muted-foreground text-sm">
+                    <span className="text-muted-foreground text-sm ml-auto hidden sm:block">
                       {route.description}
                     </span>
                   </div>
@@ -69,11 +69,9 @@ export default function RoutesSection() {
           </div>
           
           <div>
-            <Card className="p-6 bg-muted/50">
-              <div className="text-center text-muted-foreground">
-                Advertisement Space
-              </div>
-            </Card>
+            <div className="bg-muted/30 rounded-lg p-12 text-center border border-card-border">
+              <p className="text-muted-foreground text-lg">Advertisement Space</p>
+            </div>
           </div>
         </div>
       </div>
