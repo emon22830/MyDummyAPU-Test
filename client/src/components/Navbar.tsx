@@ -1,0 +1,68 @@
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Moon, Sun } from "lucide-react";
+import { useState, useEffect } from "react";
+
+interface NavbarProps {
+  className?: string;
+}
+
+export default function Navbar({ className = "" }: NavbarProps) {
+  const [location] = useLocation();
+  const [isDark, setIsDark] = useState(true);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme") || "dark";
+    setIsDark(savedTheme === "dark");
+    document.documentElement.classList.toggle("dark", savedTheme === "dark");
+  }, []);
+
+  const toggleTheme = () => {
+    const newTheme = isDark ? "light" : "dark";
+    setIsDark(!isDark);
+    localStorage.setItem("theme", newTheme);
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
+  };
+
+  return (
+    <nav className={`border-b border-border bg-background ${className}`}>
+      <div className="w-10.5/12 mx-auto flex items-center justify-between py-4">
+        <Link href="/" className="text-xl font-bold text-primary" data-testid="link-home">
+          MyDummyAPI
+        </Link>
+        
+        <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6">
+            <Link 
+              href="/" 
+              className={`hover:text-primary transition-colors ${
+                location === "/" ? "text-primary" : "text-muted-foreground"
+              }`}
+              data-testid="link-home-nav"
+            >
+              Home
+            </Link>
+            <Link 
+              href="/support" 
+              className={`hover:text-primary transition-colors ${
+                location === "/support" ? "text-primary" : "text-muted-foreground"
+              }`}
+              data-testid="link-support"
+            >
+              Support Us
+            </Link>
+          </div>
+          
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            data-testid="button-theme-toggle"
+          >
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </Button>
+        </div>
+      </div>
+    </nav>
+  );
+}

@@ -1,0 +1,101 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Play, Copy } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+export default function QuickStartExample() {
+  const [output, setOutput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const exampleCode = `fetch('https://mydummyapi.com/posts/1')
+  .then(response => response.json())
+  .then(json => console.log(json))`;
+
+  const sampleOutput = {
+    "userId": 1,
+    "id": 1,
+    "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+    "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+  };
+
+  const runScript = async () => {
+    setIsLoading(true);
+    console.log('Run Script triggered');
+    
+    // Simulate API call delay
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    setOutput(JSON.stringify(sampleOutput, null, 2));
+    setIsLoading(false);
+  };
+
+  const copyCode = () => {
+    navigator.clipboard.writeText(exampleCode);
+    toast({ description: "Code copied to clipboard!" });
+  };
+
+  return (
+    <section className="py-16">
+      <div className="w-10.5/12 mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="text-quickstart-title">
+            Quick Start Example
+          </h2>
+          <p className="text-muted-foreground" data-testid="text-quickstart-subtitle">
+            Try our API with this simple example
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <Card className="p-6">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-sm font-medium text-muted-foreground">javascript</span>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                onClick={copyCode}
+                data-testid="button-copy-code"
+              >
+                <Copy className="h-4 w-4" />
+              </Button>
+            </div>
+            <pre className="text-sm font-mono bg-muted p-4 rounded overflow-x-auto" data-testid="code-example">
+              <code>{exampleCode}</code>
+            </pre>
+            <Button 
+              className="mt-4 w-full" 
+              onClick={runScript} 
+              disabled={isLoading}
+              data-testid="button-run-script"
+            >
+              <Play className="h-4 w-4 mr-2" />
+              {isLoading ? "Running..." : "Run Script"}
+            </Button>
+          </Card>
+          
+          <Card className="p-6">
+            <div className="mb-4">
+              <span className="text-sm font-medium text-chart-2">Console Output</span>
+            </div>
+            <div className="bg-black p-4 rounded font-mono text-sm min-h-[200px]" data-testid="console-output">
+              {output ? (
+                <pre className="text-chart-2">
+                  <span className="text-chart-2">{'{'}</span>
+                  {output.split('\n').map((line, i) => (
+                    <div key={i} className="text-chart-2">{line}</div>
+                  ))}
+                </pre>
+              ) : (
+                <div className="text-muted-foreground">
+                  {isLoading ? "Loading..." : "Click 'Run Script' to see output"}
+                </div>
+              )}
+            </div>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+}
