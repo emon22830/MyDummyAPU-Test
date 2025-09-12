@@ -8,7 +8,7 @@ export default function Support() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main>
+      <main className="pt-20">
         <SupportHero />
         <div className="py-16 border-t border-border">
           <SupportMethods />

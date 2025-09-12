@@ -29,7 +29,7 @@ export default function Navbar({ className = "" }: NavbarProps) {
   };
 
   return (
-    <nav className={`border-b border-border bg-background ${className}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm ${className}`}>
       <div className="w-10.5/12 mx-auto flex items-center justify-between py-4">
         <Link href="/" className="text-xl font-bold text-primary" data-testid="link-home">
           MyDummyAPI
