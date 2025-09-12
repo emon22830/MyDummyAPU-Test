@@ -14,7 +14,11 @@ export default function Navbar({ className = "" }: NavbarProps) {
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme") || "dark";
     setIsDark(savedTheme === "dark");
-    document.documentElement.classList.toggle("dark", savedTheme === "dark");
+    document.documentElement.classList.add("dark");
+    if (savedTheme === "light") {
+      document.documentElement.classList.remove("dark");
+      setIsDark(false);
+    }
   }, []);
 
   const toggleTheme = () => {

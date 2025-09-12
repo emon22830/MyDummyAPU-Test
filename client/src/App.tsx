@@ -22,7 +22,10 @@ function App() {
   useEffect(() => {
     // Set dark theme by default
     const savedTheme = localStorage.getItem("theme") || "dark";
-    document.documentElement.classList.toggle("dark", savedTheme === "dark");
+    document.documentElement.classList.add("dark");
+    if (savedTheme === "light") {
+      document.documentElement.classList.remove("dark");
+    }
   }, []);
 
   return (
