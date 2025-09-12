@@ -22,7 +22,7 @@ const routes: RouteInfo[] = [
 
 export default function RoutesSection() {
   return (
-    <section className="py-16">
+    <section className="py-20 border-t border-border">
       <div className="w-10.5/12 mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="text-routes-title">
@@ -68,9 +68,12 @@ export default function RoutesSection() {
             </Card>
           </div>
           
+          {/* Standard Medium Rectangle 300x250 */}
           <div>
-            <div className="bg-muted/30 rounded-lg p-12 text-center border border-card-border">
-              <p className="text-muted-foreground text-lg">Advertisement Space</p>
+            <div className="bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
+              <div className="flex items-center justify-center h-full">
+                <p className="text-muted-foreground text-sm">Advertisement 300x250</p>
+              </div>
             </div>
           </div>
         </div>

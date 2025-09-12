@@ -10,8 +10,12 @@ export default function Support() {
       <Navbar />
       <main>
         <SupportHero />
-        <SupportMethods />
-        <ContactSection />
+        <div className="py-16 border-t border-border">
+          <SupportMethods />
+        </div>
+        <div className="py-16 border-t border-border">
+          <ContactSection />
+        </div>
       </main>
       <Footer />
     </div>

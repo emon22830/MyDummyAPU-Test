@@ -20,7 +20,7 @@ export default function SupportHero() {
   };
 
   return (
-    <section className="py-16">
+    <section className="py-20">
       <div className="w-10.5/12 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>

@@ -27,9 +27,12 @@ export default function HeroSection() {
           </div>
         </div>
         
+        {/* Standard Leaderboard Banner 728x90 */}
         <div className="mt-20">
-          <div className="bg-muted/30 rounded-lg p-8 text-center">
-            <p className="text-muted-foreground">Advertisement Space</p>
+          <div className="bg-muted/30 rounded-lg mx-auto text-center" style={{width: '728px', height: '90px', maxWidth: '100%'}}>
+            <div className="flex items-center justify-center h-full">
+              <p className="text-muted-foreground text-sm">Advertisement 728x90</p>
+            </div>
           </div>
         </div>
       </div>
