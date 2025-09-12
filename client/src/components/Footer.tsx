@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="bg-background py-6 border-t border-border mt-12">
+    <footer className="bg-background py-3 border-t border-border mt-12">
       <div className="w-10.5/12 mx-auto text-center">
         <h3 className="text-2xl font-bold text-primary mb-3" data-testid="text-footer-brand">
           MyDummyAPI
