@@ -5,7 +5,7 @@ export default function ContactSection() {
     <section>
       <div className="w-10.5/12 mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="text-contact-title">
+          <h2 className="text-3xl font-normal font-sans text-foreground mb-4" data-testid="text-contact-title">
             Get in Touch
           </h2>
           <p className="text-muted-foreground" data-testid="text-contact-description">

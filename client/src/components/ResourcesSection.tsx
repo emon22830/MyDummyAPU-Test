@@ -37,7 +37,7 @@ export default function ResourcesSection() {
     <section className="py-20 border-t border-border">
       <div className="w-10.5/12 mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="text-resources-title">
+          <h2 className="text-3xl font-normal font-sans text-foreground mb-4" data-testid="text-resources-title">
             When to use resources
           </h2>
           <p className="text-muted-foreground max-w-4xl mx-auto" data-testid="text-resources-description">
@@ -46,7 +46,7 @@ export default function ResourcesSection() {
         </div>
         
         <div className="mb-12">
-          <h3 className="text-xl font-semibold text-foreground mb-6 text-center">
+          <h3 className="text-xl font-normal font-sans text-foreground mb-6 text-center">
             Resources
           </h3>
           <p className="text-muted-foreground text-center mb-8">
@@ -61,7 +61,7 @@ export default function ResourcesSection() {
                   <div className="mb-6">
                     <IconComponent className={`h-12 w-12 mx-auto ${resource.color}`} />
                   </div>
-                  <h4 className="font-mono text-xl font-bold text-foreground mb-3">
+                  <h4 className="font-mono text-xl font-normal text-foreground mb-3">
                     {resource.path}
                   </h4>
                   <p className="text-sm font-semibold text-primary mb-3">

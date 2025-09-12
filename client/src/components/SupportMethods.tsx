@@ -26,7 +26,7 @@ export default function SupportMethods() {
     <section>
       <div className="w-10.5/12 mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="text-support-methods-title">
+          <h2 className="text-3xl font-normal font-sans text-foreground mb-4" data-testid="text-support-methods-title">
             Ways to Support Us
           </h2>
           <p className="text-muted-foreground" data-testid="text-support-methods-description">
@@ -37,7 +37,7 @@ export default function SupportMethods() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {supportTypes.map((support, index) => (
             <Card key={index} className="p-8" data-testid={`card-support-${support.title.toLowerCase().replace(' ', '-')}`}>
-              <h3 className="text-xl font-semibold text-foreground mb-4">
+              <h3 className="text-xl font-normal font-sans text-foreground mb-4">
                 {support.title}
               </h3>
               <p className="text-muted-foreground mb-6">

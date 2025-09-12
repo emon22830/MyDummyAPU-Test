@@ -25,7 +25,7 @@ export default function RoutesSection() {
     <section className="py-20 border-t border-border">
       <div className="w-10.5/12 mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="text-routes-title">
+          <h2 className="text-3xl font-normal font-sans text-foreground mb-4" data-testid="text-routes-title">
             Routes
           </h2>
           <p className="text-muted-foreground" data-testid="text-routes-description">
@@ -36,7 +36,7 @@ export default function RoutesSection() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
             <Card className="p-6">
-              <h3 className="text-lg font-semibold text-foreground mb-6">Available Endpoints</h3>
+              <h3 className="text-lg font-normal font-sans text-foreground mb-6">Available Endpoints</h3>
               <div className="space-y-3">
                 {routes.map((route, index) => (
                   <div 
