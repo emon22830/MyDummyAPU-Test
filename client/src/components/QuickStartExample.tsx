@@ -49,8 +49,8 @@ export default function QuickStartExample() {
         </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-card border border-card-border rounded-lg p-0 overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-card-border">
+          <div className="bg-muted/20 rounded-lg p-6">
+            <div className="flex items-center justify-between mb-4">
               <span className="text-sm font-medium text-muted-foreground">javascript</span>
               <Button 
                 variant="ghost" 
@@ -61,40 +61,36 @@ export default function QuickStartExample() {
                 <Copy className="h-4 w-4" />
               </Button>
             </div>
-            <div className="p-6">
-              <pre className="text-sm font-mono bg-muted/30 p-4 rounded overflow-x-auto" data-testid="code-example">
-                <code className="text-foreground">{exampleCode}</code>
-              </pre>
-              <Button 
-                className="mt-6 w-full" 
-                onClick={runScript} 
-                disabled={isLoading}
-                data-testid="button-run-script"
-              >
-                <Play className="h-4 w-4 mr-2" />
-                {isLoading ? "Running..." : "Run Script"}
-              </Button>
-            </div>
+            <pre className="text-sm font-mono text-foreground mb-6 leading-relaxed" data-testid="code-example">
+              <code>{exampleCode}</code>
+            </pre>
+            <Button 
+              className="w-full" 
+              onClick={runScript} 
+              disabled={isLoading}
+              data-testid="button-run-script"
+            >
+              <Play className="h-4 w-4 mr-2" />
+              {isLoading ? "Running..." : "Run Script"}
+            </Button>
           </div>
           
-          <div className="bg-card border border-card-border rounded-lg p-0 overflow-hidden">
-            <div className="px-6 py-4 border-b border-card-border">
+          <div className="bg-black rounded-lg p-6">
+            <div className="mb-4">
               <span className="text-sm font-medium text-green-400">Console Output</span>
             </div>
-            <div className="p-6">
-              <div className="bg-black p-4 rounded font-mono text-sm min-h-[200px] lg:min-h-[300px] overflow-x-auto" data-testid="console-output">
-                {output ? (
-                  <div className="text-green-400 whitespace-pre-wrap break-words">
-                    {output.split('\n').map((line, i) => (
-                      <div key={i} className="leading-relaxed">{line}</div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-gray-500">
-                    {isLoading ? "Loading..." : "Click 'Run Script' to see output"}
-                  </div>
-                )}
-              </div>
+            <div className="font-mono text-sm min-h-[200px] lg:min-h-[250px] overflow-x-auto" data-testid="console-output">
+              {output ? (
+                <div className="text-green-400 whitespace-pre-wrap break-words">
+                  {output.split('\n').map((line, i) => (
+                    <div key={i} className="leading-relaxed">{line}</div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-green-400">
+                  {isLoading ? "Loading..." : "Click 'Run Script' to see output"}
+                </div>
+              )}
             </div>
           </div>
         </div>
