@@ -6,7 +6,7 @@ export default function HeroSection() {
       <div className="w-10.5/12 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
-            <h1 className="text-4xl lg:text-6xl font-bold text-foreground mb-8 leading-tight" data-testid="text-hero-title">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-normal text-foreground mb-8 leading-tight font-sans" data-testid="text-hero-title">
               Your Free Dummy
               <br />REST API for
               <br />Testing

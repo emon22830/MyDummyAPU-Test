@@ -30,16 +30,16 @@ export default function Navbar({ className = "" }: NavbarProps) {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm ${className}`}>
-      <div className="w-10.5/12 mx-auto flex items-center justify-between py-4">
-        <Link href="/" className="text-xl font-bold text-primary" data-testid="link-home">
+      <div className="w-10.5/12 mx-auto flex items-center justify-between py-3 px-4">
+        <Link href="/" className="text-lg sm:text-xl font-bold text-primary" data-testid="link-home">
           MyDummyAPI
         </Link>
         
-        <div className="flex items-center gap-8">
-          <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2 sm:gap-8">
+          <div className="flex items-center gap-3 sm:gap-6">
             <Link 
               href="/" 
-              className={`hover:text-primary transition-colors ${
+              className={`text-sm sm:text-base hover:text-primary transition-colors ${
                 location === "/" ? "text-primary" : "text-muted-foreground"
               }`}
               data-testid="link-home-nav"
@@ -48,7 +48,7 @@ export default function Navbar({ className = "" }: NavbarProps) {
             </Link>
             <Link 
               href="/support" 
-              className={`hover:text-primary transition-colors ${
+              className={`text-sm sm:text-base hover:text-primary transition-colors ${
                 location === "/support" ? "text-primary" : "text-muted-foreground"
               }`}
               data-testid="link-support"
@@ -62,8 +62,9 @@ export default function Navbar({ className = "" }: NavbarProps) {
             size="icon"
             onClick={toggleTheme}
             data-testid="button-theme-toggle"
+            className="h-8 w-8 sm:h-10 sm:w-10"
           >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {isDark ? <Sun className="h-3 w-3 sm:h-4 sm:w-4" /> : <Moon className="h-3 w-3 sm:h-4 sm:w-4" />}
           </Button>
         </div>
       </div>

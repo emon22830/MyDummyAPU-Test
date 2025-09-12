@@ -48,40 +48,41 @@ export default function QuickStartExample() {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="flex flex-col h-full">
-            <div className="bg-muted/20 rounded-lg p-6 flex-grow">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
+          <div className="flex flex-col h-full order-2 lg:order-1">
+            <div className="bg-muted/20 rounded-lg p-4 sm:p-6 flex-grow">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm font-medium text-muted-foreground">javascript</span>
+                <span className="text-xs sm:text-sm font-medium text-muted-foreground">javascript</span>
                 <Button 
                   variant="ghost" 
                   size="icon" 
                   onClick={copyCode}
                   data-testid="button-copy-code"
+                  className="h-8 w-8 sm:h-10 sm:w-10"
                 >
-                  <Copy className="h-4 w-4" />
+                  <Copy className="h-3 w-3 sm:h-4 sm:w-4" />
                 </Button>
               </div>
-              <pre className="text-sm font-mono text-foreground leading-relaxed" data-testid="code-example">
+              <pre className="text-xs sm:text-sm font-mono text-foreground leading-relaxed overflow-x-auto" data-testid="code-example">
                 <code>{exampleCode}</code>
               </pre>
             </div>
             <Button 
-              className="w-full mt-4" 
+              className="w-full mt-4 text-sm sm:text-base" 
               onClick={runScript} 
               disabled={isLoading}
               data-testid="button-run-script"
             >
-              <Play className="h-4 w-4 mr-2" />
+              <Play className="h-3 w-3 sm:h-4 sm:w-4 mr-2" />
               {isLoading ? "Running..." : "Run Script"}
             </Button>
           </div>
           
-          <div className="bg-black rounded-lg p-6 min-h-[300px] lg:min-h-[350px]">
+          <div className="bg-black rounded-lg p-4 sm:p-6 min-h-[250px] sm:min-h-[300px] lg:min-h-[350px] order-1 lg:order-2">
             <div className="mb-4">
-              <span className="text-sm font-medium text-green-400">Console Output</span>
+              <span className="text-xs sm:text-sm font-medium text-green-400">Console Output</span>
             </div>
-            <div className="font-mono text-sm overflow-x-auto" data-testid="console-output">
+            <div className="font-mono text-xs sm:text-sm overflow-x-auto" data-testid="console-output">
               {output ? (
                 <div className="text-green-400 whitespace-pre-wrap break-words">
                   {output.split('\n').map((line, i) => (
