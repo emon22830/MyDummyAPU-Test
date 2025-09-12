@@ -17,12 +17,19 @@ export default function HeroSection() {
           </div>
           
           <div className="flex justify-center lg:justify-end" data-testid="img-api-illustration">
-            <div className="bg-card rounded-lg p-8 border border-card-border max-w-md w-full">
-              <img 
-                src={apiIllustration} 
-                alt="API connectivity illustration showing connected devices and data flow"
-                className="w-full h-auto"
-              />
+            <div className="bg-black rounded-2xl border-4 border-gray-800 shadow-2xl max-w-md w-full relative">
+              {/* iPad-style frame */}
+              <div className="bg-black rounded-2xl p-4">
+                <div className="bg-white rounded-xl overflow-hidden">
+                  <img 
+                    src={apiIllustration} 
+                    alt="API connectivity illustration showing connected devices and data flow"
+                    className="w-full h-auto"
+                  />
+                </div>
+              </div>
+              {/* Home button */}
+              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gray-700 rounded-full"></div>
             </div>
           </div>
         </div>
