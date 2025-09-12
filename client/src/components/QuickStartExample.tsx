@@ -49,28 +49,39 @@ export default function QuickStartExample() {
         </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-muted/20 rounded-lg p-6">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-sm font-medium text-muted-foreground">javascript</span>
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                onClick={copyCode}
-                data-testid="button-copy-code"
-              >
-                <Copy className="h-4 w-4" />
-              </Button>
+          <div className="flex flex-col h-full">
+            <div className="bg-muted/20 rounded-lg p-6 flex-grow">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-sm font-medium text-muted-foreground">javascript</span>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  onClick={copyCode}
+                  data-testid="button-copy-code"
+                >
+                  <Copy className="h-4 w-4" />
+                </Button>
+              </div>
+              <pre className="text-sm font-mono text-foreground leading-relaxed" data-testid="code-example">
+                <code>{exampleCode}</code>
+              </pre>
             </div>
-            <pre className="text-sm font-mono text-foreground leading-relaxed" data-testid="code-example">
-              <code>{exampleCode}</code>
-            </pre>
+            <Button 
+              className="w-full mt-4" 
+              onClick={runScript} 
+              disabled={isLoading}
+              data-testid="button-run-script"
+            >
+              <Play className="h-4 w-4 mr-2" />
+              {isLoading ? "Running..." : "Run Script"}
+            </Button>
           </div>
           
-          <div className="bg-black rounded-lg p-6">
+          <div className="bg-black rounded-lg p-6 min-h-[300px] lg:min-h-[350px]">
             <div className="mb-4">
               <span className="text-sm font-medium text-green-400">Console Output</span>
             </div>
-            <div className="font-mono text-sm min-h-[200px] lg:min-h-[250px] overflow-x-auto" data-testid="console-output">
+            <div className="font-mono text-sm overflow-x-auto" data-testid="console-output">
               {output ? (
                 <div className="text-green-400 whitespace-pre-wrap break-words">
                   {output.split('\n').map((line, i) => (
@@ -84,18 +95,6 @@ export default function QuickStartExample() {
               )}
             </div>
           </div>
-        </div>
-        
-        <div className="flex justify-center mt-8">
-          <Button 
-            className="px-8 py-3" 
-            onClick={runScript} 
-            disabled={isLoading}
-            data-testid="button-run-script"
-          >
-            <Play className="h-4 w-4 mr-2" />
-            {isLoading ? "Running..." : "Run Script"}
-          </Button>
         </div>
       </div>
     </section>
