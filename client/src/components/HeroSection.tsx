@@ -17,7 +17,7 @@ export default function HeroSection() {
           </div>
           
           <div className="flex justify-center lg:justify-end" data-testid="img-api-illustration">
-            <div className="bg-black rounded-2xl border-4 border-gray-800 shadow-2xl max-w-md w-full relative">
+            <div className="bg-black rounded-2xl border-4 border-gray-800 shadow-2xl max-w-md w-full">
               {/* iPad-style frame */}
               <div className="bg-black rounded-2xl p-4">
                 <div className="bg-white rounded-xl overflow-hidden">
@@ -28,8 +28,6 @@ export default function HeroSection() {
                   />
                 </div>
               </div>
-              {/* Home button */}
-              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gray-700 rounded-full"></div>
             </div>
           </div>
         </div>

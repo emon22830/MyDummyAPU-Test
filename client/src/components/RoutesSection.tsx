@@ -57,7 +57,7 @@ export default function RoutesSection() {
                 ))}
               </div>
               
-              <div className="mt-6 pt-6 border-t border-border">
+              <div className="mt-6 pt-6 border-t border-border text-center">
                 <p className="text-sm text-muted-foreground mb-4">
                   <strong>Note:</strong> See guide for usage examples
                 </p>
