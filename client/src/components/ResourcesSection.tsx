@@ -98,7 +98,7 @@ export default function ResourcesSection() {
           </div>
           
           {/* Advertisement banners */}
-          <div className="flex flex-col md:flex-row md:gap-4 min-h-full">
+          <div className="flex flex-col md:flex-row lg:flex-col md:gap-4 lg:gap-0 min-h-full">
             {/* First advertisement banner */}
             <div className="bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
               <div className="flex items-center justify-center h-full">
@@ -106,12 +106,18 @@ export default function ResourcesSection() {
               </div>
             </div>
             
-            {/* Second advertisement banner - hidden on mobile, visible on tablets+ */}
+            {/* Spacer for large screens - hidden on mobile and medium, visible on large+ */}
+            <div className="hidden lg:block flex-1"></div>
+            
+            {/* Second advertisement banner - hidden on mobile, visible on medium+ */}
             <div className="hidden md:block bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
               <div className="flex items-center justify-center h-full">
                 <p className="text-muted-foreground text-sm">Advertisement 300x250</p>
               </div>
             </div>
+            
+            {/* Spacer to position banner above end point for large screens - hidden on mobile and medium, visible on large+ */}
+            <div className="hidden lg:block flex-1"></div>
           </div>
         </div>
       </div>
