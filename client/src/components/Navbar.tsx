@@ -1,7 +1,9 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { toggle } from "../store";
+import { RootState } from "../store";
 
 interface NavbarProps {
   className?: string;
@@ -9,23 +11,11 @@ interface NavbarProps {
 
 export default function Navbar({ className = "" }: NavbarProps) {
   const [location] = useLocation();
-  const [isDark, setIsDark] = useState(true);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "dark";
-    setIsDark(savedTheme === "dark");
-    document.documentElement.classList.add("dark");
-    if (savedTheme === "light") {
-      document.documentElement.classList.remove("dark");
-      setIsDark(false);
-    }
-  }, []);
+  const isDark = useSelector((state: RootState) => state.theme.isDark);
+  const dispatch = useDispatch();
 
   const toggleTheme = () => {
-    const newTheme = isDark ? "light" : "dark";
-    setIsDark(!isDark);
-    localStorage.setItem("theme", newTheme);
-    document.documentElement.classList.toggle("dark", newTheme === "dark");
+    dispatch(toggle());
   };
 
   return (
