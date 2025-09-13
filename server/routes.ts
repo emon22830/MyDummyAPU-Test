@@ -7,8 +7,8 @@ import { insertUserSchema, insertPostSchema, insertCommentSchema, insertTodoSche
 export async function registerRoutes(app: Express): Promise<Server> {
   // Enable CORS for all routes
   app.use(cors({
-    origin: process.env.NODE_ENV === 'production' ? false : true,
-    credentials: true
+    origin: process.env.NODE_ENV === 'production' ? '*' : true,
+    credentials: false
   }));
 
   // Users endpoints
@@ -83,7 +83,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: 'Invalid user ID' });
       }
       
-      const user = await storage.updateUser(id, req.body);
+      const result = insertUserSchema.partial().strict().safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: 'Invalid user data', details: result.error.errors });
+      }
+      
+      const user = await storage.updateUser(id, result.data);
       if (!user) {
         return res.status(404).json({ error: 'User not found' });
       }
@@ -115,7 +120,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Posts endpoints
   app.get('/api/posts', async (req, res) => {
     try {
-      const userId = req.query.userId ? parseInt(req.query.userId as string) : null;
+      let userId: number | null = null;
+      
+      if (req.query.userId) {
+        const parsedUserId = parseInt(req.query.userId as string);
+        if (isNaN(parsedUserId)) {
+          return res.status(400).json({ error: 'Invalid userId parameter' });
+        }
+        userId = parsedUserId;
+      }
       
       if (userId) {
         const posts = await storage.getPostsByUserId(userId);
@@ -205,7 +218,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: 'Invalid post ID' });
       }
       
-      const post = await storage.updatePost(id, req.body);
+      const result = insertPostSchema.partial().strict().safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: 'Invalid post data', details: result.error.errors });
+      }
+      
+      const post = await storage.updatePost(id, result.data);
       if (!post) {
         return res.status(404).json({ error: 'Post not found' });
       }
@@ -237,7 +255,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Comments endpoints
   app.get('/api/comments', async (req, res) => {
     try {
-      const postId = req.query.postId ? parseInt(req.query.postId as string) : null;
+      let postId: number | null = null;
+      
+      if (req.query.postId) {
+        const parsedPostId = parseInt(req.query.postId as string);
+        if (isNaN(parsedPostId)) {
+          return res.status(400).json({ error: 'Invalid postId parameter' });
+        }
+        postId = parsedPostId;
+      }
       
       if (postId) {
         const comments = await storage.getCommentsByPostId(postId);
@@ -313,7 +339,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: 'Invalid comment ID' });
       }
       
-      const comment = await storage.updateComment(id, req.body);
+      const result = insertCommentSchema.partial().strict().safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: 'Invalid comment data', details: result.error.errors });
+      }
+      
+      const comment = await storage.updateComment(id, result.data);
       if (!comment) {
         return res.status(404).json({ error: 'Comment not found' });
       }
@@ -345,7 +376,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Todos endpoints
   app.get('/api/todos', async (req, res) => {
     try {
-      const userId = req.query.userId ? parseInt(req.query.userId as string) : null;
+      let userId: number | null = null;
+      
+      if (req.query.userId) {
+        const parsedUserId = parseInt(req.query.userId as string);
+        if (isNaN(parsedUserId)) {
+          return res.status(400).json({ error: 'Invalid userId parameter' });
+        }
+        userId = parsedUserId;
+      }
       
       if (userId) {
         const todos = await storage.getTodosByUserId(userId);
@@ -421,7 +460,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: 'Invalid todo ID' });
       }
       
-      const todo = await storage.updateTodo(id, req.body);
+      const result = insertTodoSchema.partial().strict().safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: 'Invalid todo data', details: result.error.errors });
+      }
+      
+      const todo = await storage.updateTodo(id, result.data);
       if (!todo) {
         return res.status(404).json({ error: 'Todo not found' });
       }
