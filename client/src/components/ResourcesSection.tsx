@@ -1,42 +1,60 @@
 import { Card } from "@/components/Base";
 import { Users, FileText, MessageCircle, CheckSquare } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { type ResourceMeta } from "@shared/schema";
 
-const resources = [
-  {
-    path: "/users",
-    count: "50 users",
-    description: "User profiles with personal information",
-    icon: Users,
-    color: "text-blue-500"
-  },
-  {
-    path: "/posts",
-    count: "100 posts",
-    description: "Blog posts and articles",
-    icon: FileText,
-    color: "text-green-500"
-  },
-  {
-    path: "/comments",
-    count: "200 comments",
-    description: "Comments on posts",
-    icon: MessageCircle,
-    color: "text-orange-500"
-  },
-  {
-    path: "/todos",
-    count: "100 todos",
-    description: "Task and todo items",
-    icon: CheckSquare,
-    color: "text-purple-500"
-  }
-];
+// Map icon names to React components
+const iconMap = {
+  Users,
+  FileText,
+  MessageCircle,
+  CheckSquare,
+} as const;
+
+type IconName = keyof typeof iconMap;
 
 export default function ResourcesSection() {
+  const { data: resources, isLoading, error } = useQuery<ResourceMeta[]>({
+    queryKey: ['/api/meta/resources'],
+  });
 
-  const handleCardClick = (resource: any) => {
+  const handleCardClick = (resource: ResourceMeta) => {
     // Open API endpoint in new tab like JSONPlaceholder
     window.open(`/api${resource.path}`, '_blank');
+  };
+
+  if (isLoading) {
+    return (
+      <section className="py-20 border-t border-border">
+        <div className="w-10.5/12 mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-normal font-sans text-foreground mb-4" data-testid="text-resources-title">
+              When to use resources
+            </h2>
+            <p className="text-muted-foreground max-w-4xl mx-auto" data-testid="text-resources-description">
+              Loading resources...
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (error || !resources) {
+    return (
+      <section className="py-20 border-t border-border">
+        <div className="w-10.5/12 mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-normal font-sans text-foreground mb-4" data-testid="text-resources-title">
+              When to use resources
+            </h2>
+            <p className="text-muted-foreground max-w-4xl mx-auto" data-testid="text-resources-description">
+              Failed to load resources. Please try again later.
+            </p>
+          </div>
+        </div>
+      </section>
+    );
   };
 
   return (
@@ -61,7 +79,7 @@ export default function ResourcesSection() {
               
               <div className="space-y-4">
                 {resources.map((resource) => {
-                  const IconComponent = resource.icon;
+                  const IconComponent = iconMap[resource.icon as IconName];
                   return (
                     <div 
                       key={resource.path} 

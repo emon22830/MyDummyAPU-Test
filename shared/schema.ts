@@ -50,3 +50,22 @@ export type User = typeof users.$inferSelect;
 export type Post = typeof posts.$inferSelect;
 export type Comment = typeof comments.$inferSelect;
 export type Todo = typeof todos.$inferSelect;
+
+// Metadata schemas
+export const resourceMetaSchema = z.object({
+  path: z.string(),
+  count: z.string(),
+  description: z.string(),
+  icon: z.string(), // Icon name as string (e.g., "Users", "FileText")
+  color: z.string(), // Tailwind color class
+});
+
+export const routeMetaSchema = z.object({
+  method: z.string(),
+  path: z.string(),
+  description: z.string(),
+  color: z.string(), // Tailwind color class
+});
+
+export type ResourceMeta = z.infer<typeof resourceMetaSchema>;
+export type RouteMeta = z.infer<typeof routeMetaSchema>;

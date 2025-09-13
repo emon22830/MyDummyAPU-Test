@@ -1,25 +1,14 @@
 import { Card, Badge, Button } from "@/components/Base";
+import { useQuery } from "@tanstack/react-query";
+import { type RouteMeta } from "@shared/schema";
 
-interface RouteInfo {
-  method: string;
-  path: string;
-  description: string;
-  color: string;
-}
-
-const routes: RouteInfo[] = [
-  { method: "GET", path: "/posts", description: "Fetch all posts", color: "bg-green-500" },
-  { method: "GET", path: "/posts/1", description: "Fetch specific post", color: "bg-green-500" },
-  { method: "GET", path: "/posts/1/comments", description: "Fetch post comments", color: "bg-green-500" },
-  { method: "GET", path: "/comments?postId=1", description: "Filter comments by post", color: "bg-green-500" },
-  { method: "POST", path: "/posts", description: "Create new post", color: "bg-blue-500" },
-  { method: "PUT", path: "/posts/1", description: "Update entire post", color: "bg-orange-500" },
-  { method: "PATCH", path: "/posts/1", description: "Partial post update", color: "bg-purple-500" },
-  { method: "DELETE", path: "/posts/1", description: "Delete post", color: "bg-red-500" }
-];
 
 export default function RoutesSection() {
-  const handleCardClick = (route: RouteInfo) => {
+  const { data: routes, isLoading, error } = useQuery<RouteMeta[]>({
+    queryKey: ['/api/meta/routes'],
+  });
+
+  const handleCardClick = (route: RouteMeta) => {
     if (route.method === 'GET') {
       // For GET requests, open the actual API endpoint in new tab
       let apiPath = route.path;
@@ -32,6 +21,40 @@ export default function RoutesSection() {
       alert(`${route.method} ${route.path}: This endpoint requires a request body. Check the API documentation for usage examples.`);
     }
   };
+
+  if (isLoading) {
+    return (
+      <section className="py-20 border-t border-border">
+        <div className="w-10.5/12 mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-normal font-sans text-foreground mb-4" data-testid="text-routes-title">
+              Routes
+            </h2>
+            <p className="text-muted-foreground" data-testid="text-routes-description">
+              Loading routes...
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (error || !routes) {
+    return (
+      <section className="py-20 border-t border-border">
+        <div className="w-10.5/12 mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-normal font-sans text-foreground mb-4" data-testid="text-routes-title">
+              Routes
+            </h2>
+            <p className="text-muted-foreground" data-testid="text-routes-description">
+              Failed to load routes. Please try again later.
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-20 border-t border-border">

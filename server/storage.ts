@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Post, type InsertPost, type Comment, type InsertComment, type Todo, type InsertTodo } from "@shared/schema";
+import { type User, type InsertUser, type Post, type InsertPost, type Comment, type InsertComment, type Todo, type InsertTodo, type ResourceMeta, type RouteMeta } from "@shared/schema";
 
 export interface IStorage {
   // Users
@@ -31,6 +31,10 @@ export interface IStorage {
   createTodo(todo: InsertTodo): Promise<Todo>;
   updateTodo(id: number, todo: Partial<InsertTodo>): Promise<Todo | undefined>;
   deleteTodo(id: number): Promise<boolean>;
+  
+  // Metadata
+  getResourcesMeta(): Promise<ResourceMeta[]>;
+  getRoutesMeta(): Promise<RouteMeta[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -38,6 +42,8 @@ export class MemStorage implements IStorage {
   private posts: Map<number, Post>;
   private comments: Map<number, Comment>;
   private todos: Map<number, Todo>;
+  private resourcesMeta: ResourceMeta[];
+  private routesMeta: RouteMeta[];
   private nextUserId: number = 1;
   private nextPostId: number = 1;
   private nextCommentId: number = 1;
@@ -48,6 +54,8 @@ export class MemStorage implements IStorage {
     this.posts = new Map();
     this.comments = new Map();
     this.todos = new Map();
+    this.resourcesMeta = [];
+    this.routesMeta = [];
     this.initializeSampleData();
   }
 
@@ -167,6 +175,50 @@ export class MemStorage implements IStorage {
       this.todos.set(todo.id, todo);
       this.nextTodoId = Math.max(this.nextTodoId, todo.id + 1);
     });
+
+    // Sample Resources Metadata
+    this.resourcesMeta = [
+      {
+        path: "/users",
+        count: "50 users",
+        description: "User profiles with personal information",
+        icon: "Users",
+        color: "text-blue-500"
+      },
+      {
+        path: "/posts",
+        count: "100 posts",
+        description: "Blog posts and articles",
+        icon: "FileText",
+        color: "text-green-500"
+      },
+      {
+        path: "/comments",
+        count: "200 comments",
+        description: "Comments on posts",
+        icon: "MessageCircle",
+        color: "text-orange-500"
+      },
+      {
+        path: "/todos",
+        count: "100 todos",
+        description: "Task and todo items",
+        icon: "CheckSquare",
+        color: "text-purple-500"
+      }
+    ];
+
+    // Sample Routes Metadata
+    this.routesMeta = [
+      { method: "GET", path: "/posts", description: "Fetch all posts", color: "bg-green-500" },
+      { method: "GET", path: "/posts/1", description: "Fetch specific post", color: "bg-green-500" },
+      { method: "GET", path: "/posts/1/comments", description: "Fetch post comments", color: "bg-green-500" },
+      { method: "GET", path: "/comments?postId=1", description: "Filter comments by post", color: "bg-green-500" },
+      { method: "POST", path: "/posts", description: "Create new post", color: "bg-blue-500" },
+      { method: "PUT", path: "/posts/1", description: "Update entire post", color: "bg-orange-500" },
+      { method: "PATCH", path: "/posts/1", description: "Partial post update", color: "bg-purple-500" },
+      { method: "DELETE", path: "/posts/1", description: "Delete post", color: "bg-red-500" }
+    ];
   }
 
   // User methods
@@ -302,6 +354,15 @@ export class MemStorage implements IStorage {
 
   async deleteTodo(id: number): Promise<boolean> {
     return this.todos.delete(id);
+  }
+
+  // Metadata methods
+  async getResourcesMeta(): Promise<ResourceMeta[]> {
+    return this.resourcesMeta;
+  }
+
+  async getRoutesMeta(): Promise<RouteMeta[]> {
+    return this.routesMeta;
   }
 }
 

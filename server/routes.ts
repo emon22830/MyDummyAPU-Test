@@ -494,6 +494,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Metadata endpoints
+  app.get('/api/meta/resources', async (req, res) => {
+    try {
+      const resources = await storage.getResourcesMeta();
+      res.json(resources);
+    } catch (error) {
+      res.status(500).json({ error: 'Failed to fetch resources metadata' });
+    }
+  });
+
+  app.get('/api/meta/routes', async (req, res) => {
+    try {
+      const routes = await storage.getRoutesMeta();
+      res.json(routes);
+    } catch (error) {
+      res.status(500).json({ error: 'Failed to fetch routes metadata' });
+    }
+  });
+
   // Health check endpoint
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
