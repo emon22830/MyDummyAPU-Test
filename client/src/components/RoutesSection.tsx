@@ -1,9 +1,11 @@
 import { Card, Badge, Button } from "@/components/Base";
 import { useQuery } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
 import { type RouteMeta } from "@shared/schema";
 
 
 export default function RoutesSection() {
+  const { toast } = useToast();
   const { data: routes, isLoading, error } = useQuery<RouteMeta[]>({
     queryKey: ['/api/meta/routes'],
   });
@@ -17,8 +19,11 @@ export default function RoutesSection() {
       }
       window.open(`/api${apiPath}`, '_blank');
     } else {
-      // For non-GET methods, show a message or documentation
-      alert(`${route.method} ${route.path}: This endpoint requires a request body. Check the API documentation for usage examples.`);
+      // For non-GET methods, show a toast message with documentation guidance
+      toast({
+        title: `${route.method} ${route.path}`,
+        description: "This endpoint requires a request body. Check the API documentation for usage examples.",
+      });
     }
   };
 
@@ -92,7 +97,6 @@ export default function RoutesSection() {
                   </div>
                 ))}
               </div>
-              
               
               <div className="mt-6 pt-6 border-t border-border text-center">
                 <p className="text-sm text-muted-foreground mb-4">

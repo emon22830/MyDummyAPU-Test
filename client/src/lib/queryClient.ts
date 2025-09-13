@@ -48,10 +48,12 @@ export const queryClient = new QueryClient({
       refetchInterval: false,
       refetchOnWindowFocus: false,
       staleTime: Infinity,
-      retry: false,
+      retry: 2, // Retry failed requests 2 times with exponential backoff
+      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000), // Exponential backoff: 1s, 2s, 4s...
     },
     mutations: {
-      retry: false,
+      retry: 1, // Retry failed mutations once
+      retryDelay: 1000,
     },
   },
 });
