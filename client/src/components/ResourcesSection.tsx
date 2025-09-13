@@ -98,26 +98,20 @@ export default function ResourcesSection() {
           </div>
           
           {/* Advertisement banners */}
-          <div className="flex flex-col min-h-full">
-            {/* Top advertisement banner */}
+          <div className="flex flex-col md:flex-row md:gap-4 min-h-full">
+            {/* First advertisement banner */}
             <div className="bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
               <div className="flex items-center justify-center h-full">
                 <p className="text-muted-foreground text-sm">Advertisement 300x250</p>
               </div>
             </div>
             
-            {/* Spacer to push second banner to middle of remaining space - hidden on mobile, visible on tablets+ */}
-            <div className="hidden md:block flex-1"></div>
-            
-            {/* Bottom advertisement banner - hidden on mobile, visible on tablets+ */}
+            {/* Second advertisement banner - hidden on mobile, visible on tablets+ */}
             <div className="hidden md:block bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
               <div className="flex items-center justify-center h-full">
                 <p className="text-muted-foreground text-sm">Advertisement 300x250</p>
               </div>
             </div>
-            
-            {/* Spacer to center the banner in the lower half - hidden on mobile, visible on tablets+ */}
-            <div className="hidden md:block flex-1"></div>
           </div>
         </div>
       </div>
