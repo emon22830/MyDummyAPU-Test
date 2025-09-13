@@ -45,40 +45,57 @@ export default function ResourcesSection() {
           </p>
         </div>
         
-        <div className="mb-12">
-          <h3 className="text-xl font-normal font-sans text-foreground mb-6 text-center">
-            Resources
-          </h3>
-          <p className="text-muted-foreground text-center mb-8">
-            MyDummyAPI comes with a set of 4 common resources:
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {resources.map((resource) => {
-              const IconComponent = resource.icon;
-              return (
-                <Card key={resource.path} className="p-8 text-center hover-elevate" data-testid={`card-resource-${resource.path.slice(1)}`}>
-                  <div className="mb-6">
-                    <IconComponent className={`h-12 w-12 mx-auto ${resource.color}`} />
-                  </div>
-                  <h4 className="font-mono text-xl font-normal text-foreground mb-3">
-                    {resource.path}
-                  </h4>
-                  <p className="text-sm font-semibold text-primary mb-3">
-                    {resource.count}
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {resource.description}
-                  </p>
-                </Card>
-              );
-            })}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2">
+            <Card className="p-6">
+              <h3 className="text-xl font-normal font-sans text-foreground mb-6">Available Resources</h3>
+              <p className="text-muted-foreground mb-8">
+                MyDummyAPI comes with a set of 4 common resources:
+              </p>
+              
+              <div className="space-y-4">
+                {resources.map((resource) => {
+                  const IconComponent = resource.icon;
+                  return (
+                    <div 
+                      key={resource.path} 
+                      className="flex items-center gap-6 p-6 border border-card-border rounded-lg hover-elevate" 
+                      data-testid={`card-resource-${resource.path.slice(1)}`}
+                    >
+                      <div className="flex-shrink-0">
+                        <IconComponent className={`h-8 w-8 ${resource.color}`} />
+                      </div>
+                      <div className="flex-grow">
+                        <h4 className="font-mono text-lg font-normal text-foreground mb-2">
+                          {resource.path}
+                        </h4>
+                        <p className="text-sm font-semibold text-primary mb-1">
+                          {resource.count}
+                        </p>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {resource.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              
+              <div className="mt-8 pt-6 border-t border-border text-center">
+                <p className="text-sm text-muted-foreground">
+                  <strong>Note:</strong> These resources have relations. For example: posts have many comments.
+                </p>
+              </div>
+            </Card>
           </div>
           
-          <div className="mt-8 text-center">
-            <p className="text-sm text-muted-foreground">
-              <strong>Note:</strong> These resources have relations. For example: posts have many comments.
-            </p>
+          {/* Standard Medium Rectangle 300x250 */}
+          <div>
+            <div className="bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
+              <div className="flex items-center justify-center h-full">
+                <p className="text-muted-foreground text-sm">Advertisement 300x250</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
