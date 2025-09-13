@@ -3,6 +3,19 @@ import type { Config } from "tailwindcss";
 export default {
   darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
+  safelist: [
+    // Dynamic icon colors for resources
+    'text-blue-500',
+    'text-green-500', 
+    'text-orange-500',
+    'text-purple-500',
+    // Dynamic badge backgrounds for routes
+    'bg-green-500',
+    'bg-blue-500',
+    'bg-orange-500', 
+    'bg-purple-500',
+    'bg-red-500',
+  ],
   theme: {
     extend: {
       borderRadius: {
