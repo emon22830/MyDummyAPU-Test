@@ -325,7 +325,6 @@
     "zod-validation-error": "^3.5.3"
   },
   "scripts": {
-    scripts": {
     "dev": "node ./dev.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
