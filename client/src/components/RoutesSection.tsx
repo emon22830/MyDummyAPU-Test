@@ -76,7 +76,9 @@ export default function RoutesSection() {
     return examples[`${method} ${path}`] || null;
   };
 
-  const handleCardClick = async (route: RouteInfo, index: number) => {
+  const handleCardClick = async (e: React.MouseEvent, route: RouteInfo, index: number) => {
+    e.preventDefault();
+    e.stopPropagation();
     const routeKey = `${route.method} ${route.path}`;
     
     if (selectedRoute === routeKey) {
@@ -143,7 +145,7 @@ export default function RoutesSection() {
                     key={index} 
                     className="flex items-center gap-4 p-4 border border-card-border rounded-lg hover-elevate cursor-pointer transition-colors" 
                     data-testid={`row-route-${route.method.toLowerCase()}-${index}`}
-                    onClick={() => handleCardClick(route, index)}
+                    onClick={(e) => handleCardClick(e, route, index)}
                   >
                     <Badge className={`${route.color} text-white min-w-[4rem] justify-center font-medium`}>
                       {route.method}

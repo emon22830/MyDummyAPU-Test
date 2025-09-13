@@ -39,7 +39,10 @@ export default function ResourcesSection() {
   const [jsonData, setJsonData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
-  const handleCardClick = async (resource: any) => {
+  const handleCardClick = async (e: React.MouseEvent, resource: any) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
     if (selectedResource === resource.path) {
       setSelectedResource(null);
       setJsonData(null);
@@ -91,7 +94,7 @@ export default function ResourcesSection() {
                       key={resource.path} 
                       className="flex items-center gap-6 p-6 border border-card-border rounded-lg hover-elevate cursor-pointer transition-colors" 
                       data-testid={`card-resource-${resource.path.slice(1)}`}
-                      onClick={() => handleCardClick(resource)}
+                      onClick={(e) => handleCardClick(e, resource)}
                     >
                       <div className="flex-shrink-0">
                         <IconComponent className={`h-8 w-8 ${resource.color}`} />
