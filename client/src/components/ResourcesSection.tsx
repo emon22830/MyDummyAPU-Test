@@ -90,7 +90,7 @@ export default function ResourcesSection() {
           </div>
           
           {/* Advertisement banners */}
-          <div className="flex flex-col justify-between min-h-full">
+          <div className="flex flex-col min-h-full">
             {/* Top advertisement banner */}
             <div className="bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
               <div className="flex items-center justify-center h-full">
@@ -98,12 +98,18 @@ export default function ResourcesSection() {
               </div>
             </div>
             
-            {/* Bottom advertisement banner */}
+            {/* Spacer to push second banner to middle of remaining space */}
+            <div className="flex-1"></div>
+            
+            {/* Bottom advertisement banner - positioned in middle of lower half */}
             <div className="bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
               <div className="flex items-center justify-center h-full">
                 <p className="text-muted-foreground text-sm">Advertisement 300x250</p>
               </div>
             </div>
+            
+            {/* Spacer to center the banner in the lower half */}
+            <div className="flex-1"></div>
           </div>
         </div>
       </div>
