@@ -62,9 +62,9 @@ app.use((req, res, next) => {
     throw err;
   });
 
-  // In development: skip Vite middleware, client runs separately  
-  // In production: serve static files directly
-  if (app.get("env") !== "development") {
+  // In development and production: serve static files directly
+  // Build first if needed
+  if (true) {
     const distPath = path.resolve(__dirname, "..", "dist/public");
     
     if (!fs.existsSync(distPath)) {

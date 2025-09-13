@@ -34,7 +34,7 @@ const serverProcess = createProcess('npm', ['run', 'dev'], {
 // Wait a bit for server to start
 setTimeout(() => {
   console.log('Starting client...');
-  const clientProcess = createProcess('npx', ['vite', '--config', 'vite.config.mts'], {
+  const clientProcess = createProcess('npx', ['vite', '--config', 'vite.config.mts', '--port', '5000'], {
     cwd: process.cwd(),
     name: 'client'
   });
