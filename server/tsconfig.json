@@ -1,8 +1,7 @@
 {
-  "extends": "../tsconfig.json",
   "compilerOptions": {
+    "incremental": true,
     "outDir": "./dist",
-    "rootDir": ".",
     "noEmit": false,
     "module": "ESNext",
     "target": "ES2020",
@@ -14,9 +13,9 @@
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "baseUrl": ".",
+    "baseUrl": "..",
     "paths": {
-      "@shared/*": ["../shared/*"]
+      "@shared/*": ["./shared/*"]
     },
     "types": ["node"],
     "jsx": "preserve"
@@ -28,7 +27,6 @@
   "exclude": [
     "node_modules",
     "dist",
-    "../client/**/*",
     "**/*.test.ts"
   ]
 }
