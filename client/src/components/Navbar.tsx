@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/Base";
 import { Moon, Sun } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import { toggle } from "../store";

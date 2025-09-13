@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Button, Card } from "@/components/Base";
 import { Play, Copy } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 

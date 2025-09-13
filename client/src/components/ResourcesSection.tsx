@@ -1,4 +1,4 @@
-import { Card } from "@/components/ui/card";
+import { Card } from "@/components/Base";
 import { Users, FileText, MessageCircle, CheckSquare } from "lucide-react";
 
 const resources = [
