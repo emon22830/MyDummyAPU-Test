@@ -90,7 +90,7 @@ export default function ResourcesSection() {
           </div>
           
           {/* Advertisement banners */}
-          <div className="space-y-6">
+          <div className="flex flex-col justify-end space-y-6 min-h-full">
             {/* Standard Medium Rectangle 300x250 */}
             <div className="bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
               <div className="flex items-center justify-center h-full">
