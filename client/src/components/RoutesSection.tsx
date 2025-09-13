@@ -1,8 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
-import { useState } from "react";
 
 interface RouteInfo {
   method: string;
@@ -23,103 +21,17 @@ const routes: RouteInfo[] = [
 ];
 
 export default function RoutesSection() {
-  const [selectedRoute, setSelectedRoute] = useState<string | null>(null);
-  const [jsonData, setJsonData] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
-
-  const getExampleData = (method: string, path: string) => {
-    const examples: Record<string, any> = {
-      'POST /posts': {
-        request: {
-          title: "New Blog Post",
-          body: "This is the content of my new blog post",
-          userId: 1
-        },
-        response: {
-          id: 101,
-          title: "New Blog Post",
-          body: "This is the content of my new blog post",
-          userId: 1
-        }
-      },
-      'PUT /posts/1': {
-        request: {
-          id: 1,
-          title: "Updated Post Title",
-          body: "Updated post content",
-          userId: 1
-        },
-        response: {
-          id: 1,
-          title: "Updated Post Title",
-          body: "Updated post content",
-          userId: 1
-        }
-      },
-      'PATCH /posts/1': {
-        request: {
-          title: "Partially Updated Title"
-        },
-        response: {
-          id: 1,
-          title: "Partially Updated Title",
-          body: "Original body content",
-          userId: 1
-        }
-      },
-      'DELETE /posts/1': {
-        response: "Resource deleted successfully",
-        status: 204
+  const handleCardClick = (route: RouteInfo) => {
+    if (route.method === 'GET') {
+      // For GET requests, open the actual API endpoint in new tab
+      let apiPath = route.path;
+      if (apiPath.includes('?')) {
+        apiPath = apiPath.split('?')[0] + '?' + apiPath.split('?')[1];
       }
-    };
-    
-    return examples[`${method} ${path}`] || null;
-  };
-
-  const handleCardClick = async (e: React.MouseEvent, route: RouteInfo, index: number) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const routeKey = `${route.method} ${route.path}`;
-    
-    if (selectedRoute === routeKey) {
-      setSelectedRoute(null);
-      setJsonData(null);
-      return;
-    }
-
-    setLoading(true);
-    setSelectedRoute(routeKey);
-    
-    try {
-      if (route.method === 'GET') {
-        // For GET requests, fetch actual data
-        let apiPath = route.path;
-        if (apiPath.includes('?')) {
-          apiPath = apiPath.split('?')[0] + '?' + apiPath.split('?')[1];
-        }
-        
-        const response = await fetch(`/api${apiPath}`);
-        const data = await response.json();
-        // Show first 2 items for better display
-        const displayData = Array.isArray(data) ? data.slice(0, 2) : data;
-        setJsonData({ response: displayData });
-      } else {
-        // For other methods, show example data
-        const exampleData = getExampleData(route.method, route.path);
-        if (exampleData) {
-          setJsonData(exampleData);
-        } else {
-          setJsonData({ 
-            message: `Example ${route.method} request to ${route.path}`,
-            note: "This would require a request body for actual implementation"
-          });
-        }
-      }
-    } catch (error) {
-      console.error('Error fetching data:', error);
-      setJsonData({ error: 'Failed to fetch data' });
-    } finally {
-      setLoading(false);
+      window.open(`/api${apiPath}`, '_blank');
+    } else {
+      // For non-GET methods, show a message or documentation
+      alert(`${route.method} ${route.path}: This endpoint requires a request body. Check the API documentation for usage examples.`);
     }
   };
 
@@ -145,7 +57,7 @@ export default function RoutesSection() {
                     key={index} 
                     className="flex items-center gap-4 p-4 border border-card-border rounded-lg hover-elevate cursor-pointer transition-colors" 
                     data-testid={`row-route-${route.method.toLowerCase()}-${index}`}
-                    onClick={(e) => handleCardClick(e, route, index)}
+                    onClick={() => handleCardClick(route)}
                   >
                     <Badge className={`${route.color} text-white min-w-[4rem] justify-center font-medium`}>
                       {route.method}
@@ -160,41 +72,10 @@ export default function RoutesSection() {
                 ))}
               </div>
               
-              {/* JSON Data Display */}
-              {selectedRoute && (
-                <div className="mt-6 pt-6 border-t border-border">
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="text-lg font-normal font-sans text-foreground">
-                      Example: {selectedRoute}
-                    </h4>
-                    <Button 
-                      variant="ghost" 
-                      size="sm" 
-                      onClick={() => {
-                        setSelectedRoute(null);
-                        setJsonData(null);
-                      }}
-                      data-testid="button-close-json"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                  
-                  {loading ? (
-                    <div className="text-center py-8">
-                      <p className="text-muted-foreground">Loading...</p>
-                    </div>
-                  ) : (
-                    <pre className="bg-muted/30 p-4 rounded-lg text-sm overflow-x-auto border border-card-border">
-                      <code>{JSON.stringify(jsonData, null, 2)}</code>
-                    </pre>
-                  )}
-                </div>
-              )}
               
               <div className="mt-6 pt-6 border-t border-border text-center">
                 <p className="text-sm text-muted-foreground mb-4">
-                  <strong>Note:</strong> Click any endpoint above to see example JSON data
+                  <strong>Note:</strong> Click any GET endpoint above to see live JSON data in a new tab
                 </p>
                 <Button variant="outline" data-testid="button-view-guide">
                   View Usage Guide

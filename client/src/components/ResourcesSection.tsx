@@ -1,7 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Users, FileText, MessageCircle, CheckSquare, X } from "lucide-react";
-import { useState } from "react";
+import { Users, FileText, MessageCircle, CheckSquare } from "lucide-react";
 
 const resources = [
   {
@@ -35,35 +33,10 @@ const resources = [
 ];
 
 export default function ResourcesSection() {
-  const [selectedResource, setSelectedResource] = useState<string | null>(null);
-  const [jsonData, setJsonData] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
 
-  const handleCardClick = async (e: React.MouseEvent, resource: any) => {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    if (selectedResource === resource.path) {
-      setSelectedResource(null);
-      setJsonData(null);
-      return;
-    }
-
-    setLoading(true);
-    setSelectedResource(resource.path);
-    
-    try {
-      const response = await fetch(`/api${resource.path}`);
-      const data = await response.json();
-      // Show first 3 items for better display
-      const displayData = Array.isArray(data) ? data.slice(0, 3) : data;
-      setJsonData(displayData);
-    } catch (error) {
-      console.error('Error fetching data:', error);
-      setJsonData({ error: 'Failed to fetch data' });
-    } finally {
-      setLoading(false);
-    }
+  const handleCardClick = (resource: any) => {
+    // Open API endpoint in new tab like JSONPlaceholder
+    window.open(`/api${resource.path}`, '_blank');
   };
 
   return (
@@ -94,7 +67,7 @@ export default function ResourcesSection() {
                       key={resource.path} 
                       className="flex items-center gap-6 p-6 border border-card-border rounded-lg hover-elevate cursor-pointer transition-colors" 
                       data-testid={`card-resource-${resource.path.slice(1)}`}
-                      onClick={(e) => handleCardClick(e, resource)}
+                      onClick={() => handleCardClick(resource)}
                     >
                       <div className="flex-shrink-0">
                         <IconComponent className={`h-8 w-8 ${resource.color}`} />
@@ -115,37 +88,6 @@ export default function ResourcesSection() {
                 })}
               </div>
               
-              {/* JSON Data Display */}
-              {selectedResource && (
-                <div className="mt-6 pt-6 border-t border-border">
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="text-lg font-normal font-sans text-foreground">
-                      JSON Response for {selectedResource}
-                    </h4>
-                    <Button 
-                      variant="ghost" 
-                      size="sm" 
-                      onClick={() => {
-                        setSelectedResource(null);
-                        setJsonData(null);
-                      }}
-                      data-testid="button-close-json"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                  
-                  {loading ? (
-                    <div className="text-center py-8">
-                      <p className="text-muted-foreground">Loading...</p>
-                    </div>
-                  ) : (
-                    <pre className="bg-muted/30 p-4 rounded-lg text-sm overflow-x-auto border border-card-border">
-                      <code>{JSON.stringify(jsonData, null, 2)}</code>
-                    </pre>
-                  )}
-                </div>
-              )}
               
               <div className="mt-8 pt-6 border-t border-border text-center">
                 <p className="text-sm text-muted-foreground">
