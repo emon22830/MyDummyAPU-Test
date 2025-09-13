@@ -89,8 +89,16 @@ export default function ResourcesSection() {
             </Card>
           </div>
           
-          {/* Standard Medium Rectangle 300x250 */}
-          <div>
+          {/* Advertisement banners */}
+          <div className="space-y-6">
+            {/* Standard Medium Rectangle 300x250 */}
+            <div className="bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
+              <div className="flex items-center justify-center h-full">
+                <p className="text-muted-foreground text-sm">Advertisement 300x250</p>
+              </div>
+            </div>
+            
+            {/* Second advertisement banner */}
             <div className="bg-muted/30 rounded-lg text-center border border-card-border mx-auto" style={{width: '300px', height: '250px'}}>
               <div className="flex items-center justify-center h-full">
                 <p className="text-muted-foreground text-sm">Advertisement 300x250</p>
